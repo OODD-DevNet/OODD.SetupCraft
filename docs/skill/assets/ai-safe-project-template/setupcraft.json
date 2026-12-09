@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "appName": "{{APP_NAME}}",
+    "appVersion": "{{APP_VERSION}}",
+    "publisher": "{{PUBLISHER}}",
+    "installDirHint": "{{INSTALL_DIR_HINT}}",
+    "appendDirNameOnBrowse": true,
+    "createShortcut": false,
+    "createUninstaller": false,
+    "enableComponentModify": false,
+    "showModifyInControlPanel": false,
+    "confirmOnUninstall": false,
+    "enableUninstallWizard": false,
+    "elevationMode": "asInvoker",
+    "upgradePolicy": "upgrade",
+    "outputFileName": "",
+    "applicationIcon": "",
+    "versionCompany": "",
+    "signCertPath": "",
+    "signPassword": "",
+    "signTimestampUrl": ""
+  },
+  "theme": { "preset": "Light" },
+  "variables": {
+    "InstallDir": "C:\\Program Files\\{{INSTALL_DIR_HINT}}"
+  },
+  "pages": [
+    {
+      "id": "welcome",
+      "title": "安装",
+      "designWidth": 640,
+      "designHeight": 440,
+      "hooks": [],
+      "events": [],
+      "elements": [
+        {
+          "id": "card",
+          "type": "ScCard",
+          "variant": "",
+          "text": "",
+          "x": 24,
+          "y": 24,
+          "width": 592,
+          "height": 392,
+          "binding": "",
+          "writeVar": "",
+          "toolTip": "",
+          "enabled": true,
+          "visible": true
+        },
+        {
+          "id": "headline",
+          "type": "ScLabel",
+          "variant": "title",
+          "text": "欢迎安装 {{APP_NAME}}",
+          "x": 56,
+          "y": 76,
+          "width": 528,
+          "height": 48,
+          "binding": "",
+          "writeVar": "",
+          "toolTip": "",
+          "enabled": true,
+          "visible": true
+        },
+        {
+          "id": "subtitle",
+          "type": "ScLabel",
+          "variant": "subtitle",
+          "text": "本向导将把 {{APP_NAME}} 安装到默认目录。",
+          "x": 56,
+          "y": 136,
+          "width": 528,
+          "height": 32,
+          "binding": "",
+          "writeVar": "",
+          "toolTip": "",
+          "enabled": true,
+          "visible": true
+        },
+        {
+          "id": "payloadHint",
+          "type": "ScTextBlock",
+          "variant": "",
+          "text": "真实安装文件由 actions[].copyFiles 决定，不由本页显示内容决定。",
+          "x": 56,
+          "y": 196,
+          "width": 528,
+          "height": 40,
+          "binding": "",
+          "writeVar": "",
+          "toolTip": "",
+          "enabled": true,
+          "visible": true
+        },
+        {
+          "id": "backBtn",
+          "type": "ScButton",
+          "variant": "back",
+          "text": "上一步",
+          "x": 400,
+          "y": 344,
+          "width": 96,
+          "height": 36,
+          "binding": "",
+          "writeVar": "",
+          "toolTip": "",
+          "enabled": true,
+          "visible": true
+        },
+        {
+          "id": "nextBtn",
+          "type": "ScButton",
+          "variant": "next",
+          "text": "下一步",
+          "x": 508,
+          "y": 344,
+          "width": 96,
+          "height": 36,
+          "binding": "",
+          "writeVar": "",
+          "toolTip": "",
+          "enabled": true,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "uninstallPages": [],
+  "features": [],
+  "actions": [
+    {
+      "id": "a-copy-template-files",
+      "kind": "copyFiles",
+      "feature": "",
+      "phase": "install",
+      "when": "",
+      "requiresElevation": false,
+      "params": {
+        "source": "payload",
+        "target": "{InstallDir}",
+        "overwrite": "always"
+      }
+    }
+  ],
+  "hooks": [],
+  "i18n": {},
+  "scripts": [],
+  "payloadSources": [
+    "{{PAYLOAD_FILE_OR_DIR_ABSOLUTE}}"
+  ],
+  "payloadInclude": [],
+  "payloadExclude": [],
+  "uninstallExclude": [],
+  "prerequisites": [],
+  "runAfterFinishPath": "",
+  "runAfterFinishArgs": "",
+  "runAfterFinishWorkDir": "",
+  "minOsVersion": "",
+  "architectures": ["x64"],
+  "upgradeUninstallCommand": "",
+  "uninstallKeepDataText": ""
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.Bootstrap —— 单文件安装包的自解压 stub（net40 WinExe，W10③）。
+    关键约束：本工程必须自包含——不引用 Sc.Pack / Sc.Core / 任何自定义 DLL，
+    因为它是 setup.exe 的"外壳"，运行时只有自身 + .NET Framework 4。
+    overlay 解析/解压逻辑内联在本工程内（与 Sc.Pack 格式一致）。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>SetupCraft.Bootstrap</RootNamespace>
+    <AssemblyName>SetupCraft.Bootstrap</AssemblyName>
+    <StartupObject>SetupCraft.Bootstrap.Program</StartupObject>
+    <LangVersion>5</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- 默认图标：stub 自身即带 PE 图标资源，任何出包入口（含未走 StudioBuildService 的老 CLI）都有图标。 -->
+    <ApplicationIcon>..\Sc.Pack\AppIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+</Project>

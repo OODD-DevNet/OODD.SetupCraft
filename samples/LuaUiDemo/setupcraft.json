@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "appName": "LuaUiDemo",
+    "appVersion": "1.0.0",
+    "publisher": "OODD",
+    "installDirHint": "LuaUiDemo",
+    "appendDirNameOnBrowse": true,
+    "createShortcut": false,
+    "createUninstaller": true,
+    "enableComponentModify": false,
+    "showModifyInControlPanel": false,
+    "confirmOnUninstall": false,
+    "enableUninstallWizard": true,
+    "signCertPath": "",
+    "signPassword": "",
+    "signTimestampUrl": ""
+  },
+  "theme": { "preset": "Light" },
+  "variables": {
+    "InstallDir": "C:\\LuaUiDemo"
+  },
+  "pages": [
+    {
+      "id": "welcome",
+      "title": "Lua UI 测试样例",
+      "designWidth": 640,
+      "designHeight": 440,
+      "hooks": [],
+      "elements": [
+        { "id": "card", "type": "ScCard", "variant": "", "text": "", "x": 24, "y": 24, "width": 592, "height": 392, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "headline", "type": "ScLabel", "variant": "title", "text": "Lua UI 写入 / 回传 / 异步 测试样例", "x": 48, "y": 48, "width": 544, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "intro1", "type": "ScTextBlock", "variant": "", "text": "安装后请运行 uninstall.exe（或控制面板“卸载”）进入卸载向导。", "x": 48, "y": 116, "width": 544, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "intro2", "type": "ScTextBlock", "variant": "", "text": "卸载页上依次点三个测试按钮，观察：写入、回读值、隐藏/禁用、慢脚本期间 UI 不卡。", "x": 48, "y": 152, "width": 544, "height": 60, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "installBtn", "type": "ScButton", "variant": "next", "text": "立即安装", "x": 508, "y": 348, "width": 96, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true }
+      ]
+    }
+  ],
+  "uninstallPages": [
+    {
+      "id": "ui-demo",
+      "title": "Lua UI 实测（写入 / 回传 / 异步）",
+      "designWidth": 640,
+      "designHeight": 440,
+      "hooks": [],
+      "events": [
+        {
+          "event": "pageEntered",
+          "actions": [
+            {
+              "id": "a-page-entered",
+              "kind": "lua",
+              "content": "UiSetProp('statusLabel','Text','[pageEntered] Lua 已写入此行'); Log('pageEntered: statusLabel 写入完成')",
+              "timeoutMs": 10000,
+              "continueOnError": true,
+              "rollbackOnFailure": false,
+              "rollback": "",
+              "when": ""
+            }
+          ]
+        }
+      ],
+      "elements": [
+        { "id": "card", "type": "ScCard", "variant": "", "text": "", "x": 24, "y": 24, "width": 592, "height": 392, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "headline", "type": "ScLabel", "variant": "title", "text": "Lua UI API 真机测试", "x": 48, "y": 48, "width": 544, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "statusLabel", "type": "ScTextBlock", "variant": "", "text": "[pageEntered] 等待写入…", "x": 48, "y": 96, "width": 544, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "nameBox", "type": "ScTextBox", "variant": "", "text": "before", "x": 48, "y": 140, "width": 240, "height": 36, "binding": "", "writeVar": "", "toolTip": "点按钮①后应变成 Done", "enabled": true, "visible": true },
+        { "id": "readbackLabel", "type": "ScTextBlock", "variant": "", "text": "回读值：（未测试）", "x": 304, "y": 140, "width": 288, "height": 36, "binding": "", "writeVar": "", "toolTip": "按钮①会把 UiGetProp 的结果显示在这里", "enabled": true, "visible": true },
+        { "id": "hintLabel", "type": "ScTextBlock", "variant": "", "text": "这行会被按钮②隐藏", "x": 48, "y": 190, "width": 544, "height": 28, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        {
+          "id": "btnWrite",
+          "type": "ScButton",
+          "variant": "",
+          "text": "① 写入 + 回读",
+          "x": 48, "y": 236, "width": 160, "height": 40,
+          "binding": "", "writeVar": "", "toolTip": "UiSetProp 写入 nameBox，随后 UiGetProp 回读并显示",
+          "enabled": true, "visible": true,
+          "events": [
+            {
+              "event": "interacted",
+              "actions": [
+                {
+                  "id": "a-write-read",
+                  "kind": "lua",
+                  "content": "UiSetProp('nameBox','Text','Done'); local v = UiGetProp('nameBox','Text'); UiSetProp('readbackLabel','Text','回读值：'..v); SetVar('readback', v); Log('写入=Done, 回读='..v)",
+                  "timeoutMs": 10000,
+                  "continueOnError": true,
+                  "rollbackOnFailure": false,
+                  "rollback": "",
+                  "when": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "btnToggle",
+          "type": "ScButton",
+          "variant": "",
+          "text": "② 隐藏 + 禁用",
+          "x": 224, "y": 236, "width": 160, "height": 40,
+          "binding": "", "writeVar": "", "toolTip": "隐藏 hintLabel 并禁用本按钮",
+          "enabled": true, "visible": true,
+          "events": [
+            {
+              "event": "interacted",
+              "actions": [
+                {
+                  "id": "a-toggle",
+                  "kind": "lua",
+                  "content": "UiSetVisible('hintLabel', false); UiSetEnabled('btnToggle', false); Log('hintLabel 已隐藏, btnToggle 已禁用')",
+                  "timeoutMs": 10000,
+                  "continueOnError": true,
+                  "rollbackOnFailure": false,
+                  "rollback": "",
+                  "when": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "btnSlow",
+          "type": "ScButton",
+          "variant": "",
+          "text": "③ 慢脚本（测 UI 不卡）",
+          "x": 400, "y": 236, "width": 200, "height": 40,
+          "binding": "", "writeVar": "", "toolTip": "后台执行 150 万次循环；点击后立刻拖窗口 / 点其它按钮，UI 应仍响应",
+          "enabled": true, "visible": true,
+          "events": [
+            {
+              "event": "interacted",
+              "actions": [
+                {
+                  "id": "a-slow",
+                  "kind": "lua",
+                  "content": "local s=0; for i=1,1500000 do s=s+i end; UiSetProp('slowLabel','Text','慢脚本完成 sum='..s); Log('慢脚本执行完毕')",
+                  "timeoutMs": 10000,
+                  "continueOnError": true,
+                  "rollbackOnFailure": false,
+                  "rollback": "",
+                  "when": ""
+                }
+              ]
+            }
+          ]
+        },
+        { "id": "slowLabel", "type": "ScTextBlock", "variant": "", "text": "慢脚本：（未运行）", "x": 48, "y": 292, "width": 544, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "note", "type": "ScTextBlock", "variant": "", "text": "预期：① nameBox→Done 且回读值显示 Done；② 提示行消失且该按钮变灰；③ 点击后立刻拖窗口/点其它按钮仍响应，稍后慢脚本结果出现。", "x": 48, "y": 336, "width": 544, "height": 64, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true }
+      ]
+    }
+  ],
+  "features": [
+    { "id": "feat-core", "name": "示例文件", "description": "安装示例 README.txt 与卸载器", "required": true, "selectedByDefault": true, "actionIds": ["a-copy"] },
+    { "id": "feat-uninstall", "name": "卸载支持", "description": "注册控制面板卸载入口（必选）", "required": true, "selectedByDefault": true, "actionIds": ["a-uninstall"] }
+  ],
+  "actions": [
+    { "id": "a-copy", "kind": "copyFiles", "feature": "feat-core", "when": "", "requiresElevation": false, "params": { "source": "payload", "target": "{InstallDir}" } },
+    { "id": "a-uninstall", "kind": "registerUninstall", "feature": "feat-uninstall", "when": "", "requiresElevation": false, "params": { "id": "LuaUiDemo", "name": "Lua UI 测试样例 {AppVersion}", "uninstaller": "{InstallDir}\\uninstall.exe", "displayIcon": "{InstallDir}\\uninstall.exe", "publisher": "OODD", "displayVersion": "{AppVersion}", "installLocation": "{InstallDir}", "estimatedSize": "", "modifyable": "false", "confirmOnUninstall": "false" } }
+  ],
+  "hooks": [
+    { "id": "h-clean-dir", "point": "afterUninstall", "command": "cmd.exe /c rmdir /s /q \"{InstallDir}\"", "continueOnError": true, "actionFilter": "", "when": "" },
+    { "id": "h-clean-reg", "point": "afterUninstall", "command": "cmd.exe /c reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\LuaUiDemo\" /f", "continueOnError": true, "actionFilter": "", "when": "" }
+  ],
+  "i18n": {},
+  "scripts": [],
+  "payloadSources": [
+    "g:\\OpenSoft\\OODD.SetupCraft\\samples\\LuaUiDemo\\payload\\README.txt",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\uninstall.exe",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\Sc.Core.dll",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\Sc.Install.dll",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\Sc.Pack.dll",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\Sc.Scripting.dll",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\MoonSharp.Interpreter.dll"
+  ]
+}

@@ -1,0 +1,5 @@
+SetupCraft-从零上手与功能全解.md
+SetupCraft-完整使用文档.md
+SetupCraft-企业分发与静默部署指南.md
+工程JSON字段字典.md
+SetupCraft-Lua-API手册.md

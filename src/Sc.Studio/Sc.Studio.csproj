@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.Studio —— 产品本体（docs/02 §21.6 / §24：net48 开发机工具）
+    CI 铁律（§24.3 最强形式）：引用与 Launcher 同一个 Sc.UI.Wpf DLL（同一份 Sc.Builder 实现）。
+    Studio 画布自建：复用 Sc.Builder + Adorner 编辑层，绝不另写一份页面渲染逻辑。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>SetupCraft.Studio</RootNamespace>
+    <AssemblyName>SetupCraft.Studio</AssemblyName>
+    <StartupObject>SetupCraft.Studio.App</StartupObject>
+    <LangVersion>5</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="..\Sc.Core\Sc.Core.csproj" />
+    <ProjectReference Include="..\Sc.UI.Abstractions\Sc.UI.Abstractions.csproj" />
+    <ProjectReference Include="..\Sc.UI.Wpf\Sc.UI.Wpf.csproj" />
+    <ProjectReference Include="..\Sc.Install\Sc.Install.csproj" />
+    <ProjectReference Include="..\Sc.Scripting\Sc.Scripting.csproj" />
+    <ProjectReference Include="..\Sc.Pack\Sc.Pack.csproj" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+</Project>

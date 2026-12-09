@@ -1,0 +1,105 @@
+{
+  "id": "welcome",
+  "title": "SetupCraft 安装向导",
+  "designWidth": 640,
+  "designHeight": 440,
+  "elements": [
+    {
+      "id": "card",
+      "type": "ScCard",
+      "x": 24,
+      "y": 24,
+      "width": 592,
+      "height": 392
+    },
+    {
+      "id": "title",
+      "type": "ScLabel",
+      "x": 56,
+      "y": 56,
+      "width": 528,
+      "height": 40,
+      "binding": "AppName",
+      "text": "欢迎安装 SetupCraft"
+    },
+    {
+      "id": "version",
+      "type": "ScLabel",
+      "x": 56,
+      "y": 100,
+      "width": 528,
+      "height": 28,
+      "binding": "AppVersion",
+      "text": "版本 1.0.0"
+    },
+    {
+      "id": "publisher",
+      "type": "ScLabel",
+      "x": 56,
+      "y": 132,
+      "width": 528,
+      "height": 28,
+      "binding": "Publisher",
+      "text": "发布者：OODD"
+    },
+    {
+      "id": "pathLabel",
+      "type": "ScLabel",
+      "x": 56,
+      "y": 190,
+      "width": 120,
+      "height": 32,
+      "text": "安装目录"
+    },
+    {
+      "id": "pathBox",
+      "type": "ScTextBox",
+      "x": 180,
+      "y": 188,
+      "width": 400,
+      "height": 36,
+      "binding": "InstallPath",
+      "writeVar": "InstallPath",
+      "text": "C:\\Program Files\\SetupCraft"
+    },
+    {
+      "id": "agree",
+      "type": "ScCheckBox",
+      "x": 56,
+      "y": 248,
+      "width": 300,
+      "height": 32,
+      "text": "我已阅读并同意许可协议",
+      "writeVar": "LicenseAccepted"
+    },
+    {
+      "id": "progress",
+      "type": "ScProgressBar",
+      "x": 56,
+      "y": 300,
+      "width": 524,
+      "height": 10,
+      "binding": "Progress"
+    },
+    {
+      "id": "cancelBtn",
+      "type": "ScButton",
+      "x": 380,
+      "y": 340,
+      "width": 96,
+      "height": 40,
+      "text": "取消",
+      "variant": "cancel"
+    },
+    {
+      "id": "nextBtn",
+      "type": "ScButton",
+      "x": 488,
+      "y": 340,
+      "width": 92,
+      "height": 40,
+      "text": "下一步",
+      "variant": "next"
+    }
+  ]
+}

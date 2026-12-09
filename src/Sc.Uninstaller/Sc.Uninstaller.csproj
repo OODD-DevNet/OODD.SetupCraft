@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net40</TargetFramework>
+    <AssemblyName>uninstall</AssemblyName>
+    <RootNamespace>SetupCraft.Uninstaller</RootNamespace>
+    <StartupObject>SetupCraft.Uninstaller.Program</StartupObject>
+    <LangVersion>5</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <!-- v2.1 卸载向导：复用安装器同一套 WPF 页面引擎（全仓均 net40，TFM 零冲突）。 -->
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <ProjectReference Include="..\Sc.Core\Sc.Core.csproj" />
+    <!-- L3：卸载期 Lua 钩子（Sc.Scripting 只依赖 Sc.Core，无环）。 -->
+    <ProjectReference Include="..\Sc.Scripting\Sc.Scripting.csproj" />
+    <ProjectReference Include="..\Sc.Install\Sc.Install.csproj" />
+    <ProjectReference Include="..\Sc.UI.Abstractions\Sc.UI.Abstractions.csproj" />
+    <ProjectReference Include="..\Sc.UI.Wpf\Sc.UI.Wpf.csproj" />
+  </ItemGroup>
+</Project>

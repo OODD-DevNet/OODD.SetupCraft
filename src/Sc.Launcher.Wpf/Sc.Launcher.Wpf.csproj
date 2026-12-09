@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.Launcher.Wpf —— 可运行的 WPF 宿主（第一个承载体演示）
+    net40 WinExe。仅负责：选择 UI 后端 -> 加载工程/页面 -> 交给后端渲染。
+    换 WinForm/Avalonia 时，宿主只改一行后端工厂注册。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>SetupCraft.Launcher.Wpf</RootNamespace>
+    <AssemblyName>SetupCraft</AssemblyName>
+    <StartupObject>SetupCraft.Launcher.Wpf.App</StartupObject>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- 任务栏/Alt-Tab 图标：WizardWindow 无边框透明且未显式设 Icon，任务栏回退到 exe 的 PE 图标。
+         复用 Sc.Pack 品牌图标，与 setup.exe stub 同源，避免显示 WPF 默认图标。 -->
+    <ApplicationIcon>AppIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="..\Sc.Core\Sc.Core.csproj" />
+    <ProjectReference Include="..\Sc.Install\Sc.Install.csproj" />
+    <ProjectReference Include="..\Sc.Scripting\Sc.Scripting.csproj" />
+    <ProjectReference Include="..\Sc.UI.Abstractions\Sc.UI.Abstractions.csproj" />
+    <ProjectReference Include="..\Sc.UI.Wpf\Sc.UI.Wpf.csproj" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="pages\welcome.json" />
+    <!-- 嵌入资源供 WizardWindow.Icon 显式设置（任务栏/Alt-Tab 品牌图标）。
+         用 EmbeddedResource 而非 WPF Resource：Pack URI 在测试进程/无 Application 环境不可靠，
+         Assembly.GetManifestResourceStream 在任何 .NET 环境都直接可用。本地副本与 Sc.Pack/AppIcon.ico 同源。 -->
+    <EmbeddedResource Include="AppIcon.ico" />
+  </ItemGroup>
+</Project>

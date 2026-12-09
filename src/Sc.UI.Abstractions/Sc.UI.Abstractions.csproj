@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.UI.Abstractions —— UI 承载体契约层（用户核心诉求：UI 只是承载体，可换 WinForm/Avalonia）
+    这一层定义"页面模型 -> 视图"的抽象，以及 24 设计令牌、IScPageContext。
+    关键：本层零 UI 框架引用；WPF/WinForm/Avalonia 各自实现一个 IScUiBackend 即可。
+    Sc.Core 与 Sc.UI.Abstractions 均不依赖任何具体 UI 框架。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>SetupCraft.UI.Abstractions</RootNamespace>
+    <AssemblyName>Sc.UI.Abstractions</AssemblyName>
+    <ScCoreNoUi>true</ScCoreNoUi>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="..\Sc.Core\Sc.Core.csproj" />
+  </ItemGroup>
+</Project>

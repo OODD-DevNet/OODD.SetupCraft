@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.Install —— 平台动作执行器（net40）。
+    引用 Sc.Core（内核），实现 IActionExecutor；Core 不反向依赖本工程（依赖倒置）。
+    O41：注册表行为只由 actions[] 清单驱动，代码里无无条件写注册表路径。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>SetupCraft.Install</RootNamespace>
+    <AssemblyName>Sc.Install</AssemblyName>
+    <LangVersion>5</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="..\Sc.Core\Sc.Core.csproj" />
+    <ProjectReference Include="..\Sc.Pack\Sc.Pack.csproj" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+</Project>

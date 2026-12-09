@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    测试工程用 net48 跑 xunit（net40 跑不了 xunit），引用内核与各层的 net40 程序集。
+    net48 可引用 net40 程序集，且能验证"核心/UI 分离"的引用图约束。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>SetupCraft.Tests</RootNamespace>
+    <AssemblyName>Sc.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sc.Core\Sc.Core.csproj" />
+    <ProjectReference Include="..\..\src\Sc.UI.Abstractions\Sc.UI.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Sc.UI.Wpf\Sc.UI.Wpf.csproj" />
+    <ProjectReference Include="..\..\src\Sc.Studio\Sc.Studio.csproj" />
+    <ProjectReference Include="..\..\src\Sc.Install\Sc.Install.csproj" />
+    <ProjectReference Include="..\..\src\Sc.Scripting\Sc.Scripting.csproj" />
+    <ProjectReference Include="..\..\src\Sc.Pack\Sc.Pack.csproj" />
+    <ProjectReference Include="..\..\src\Sc.Launcher.Wpf\Sc.Launcher.Wpf.csproj" />
+    <ProjectReference Include="..\..\src\Sc.Uninstaller\Sc.Uninstaller.csproj" />
+    <ProjectReference Include="..\..\src\Sc.Cli\Sc.Cli.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 测试需直接构造 WPF 可视树来断言 Sc.Builder 产物 -->
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+  </ItemGroup>
+</Project>

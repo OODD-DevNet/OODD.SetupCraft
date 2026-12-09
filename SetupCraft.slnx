@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sc.Bootstrap/Sc.Bootstrap.csproj" />
+    <Project Path="src/Sc.Cli/Sc.Cli.csproj" />
+    <Project Path="src/Sc.Core/Sc.Core.csproj" />
+    <Project Path="src/Sc.Install/Sc.Install.csproj" />
+    <Project Path="src/Sc.Launcher.Wpf/Sc.Launcher.Wpf.csproj" />
+    <Project Path="src/Sc.Pack/Sc.Pack.csproj" />
+    <Project Path="src/Sc.Scripting/Sc.Scripting.csproj" />
+    <Project Path="src/Sc.Studio/Sc.Studio.csproj" />
+    <Project Path="src/Sc.Uninstaller/Sc.Uninstaller.csproj" />
+    <Project Path="src/Sc.UI.Abstractions/Sc.UI.Abstractions.csproj" />
+    <Project Path="src/Sc.UI.Wpf/Sc.UI.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sc.Tests/Sc.Tests.csproj" />
+  </Folder>
+</Solution>

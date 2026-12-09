@@ -1,0 +1,48 @@
+# ── 编译产物 ──────────────────────────────────────────────
+bin/
+obj/
+**/bin/
+**/obj/
+*.pdb
+*.dll
+*.exe
+*.cache
+*.log
+*.tmp
+*.bak
+*.user
+*.suo
+*.aps
+*.ilk
+*.idb
+
+# ── IDE / 工具状态 ────────────────────────────────────────
+.codebuddy/
+.workbuddy/
+.vs/
+.idea/
+*.sln.docstates
+
+# ── 出包与验证产生的临时目录 ──────────────────────────────
+dist/
+build/_*/
+!build/_studio_package/
+build/_studio_package/cli/
+build/_studio_package/docs/
+build/_studio_package/dist/
+build/release-check.txt
+build/_release_smoke/
+release-check.txt
+
+# ── 开发过程文档（只保留 5 份用户文档 + AI Skill） ────────
+docs/*.md
+!docs/SetupCraft-从零上手与功能全解.md
+!docs/SetupCraft-完整使用文档.md
+!docs/SetupCraft-企业分发与静默部署指南.md
+!docs/工程JSON字段字典.md
+!docs/SetupCraft-Lua-API手册.md
+
+# ── 临时脚本 ──────────────────────────────────────────────
+_tmp_*
+*.pyc
+__pycache__/

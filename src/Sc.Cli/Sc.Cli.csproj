@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.Cli —— sc 命令行工具（net48 开发机工具，与 Studio 同 TFM）。
+    命令：build / inspect / verify / run。
+    build 与 Studio 共用 Sc.Studio.Project.StudioBuildService（同一条出包链路，无逻辑分叉）。
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>SetupCraft.Cli</RootNamespace>
+    <AssemblyName>sc</AssemblyName>
+    <StartupObject>SetupCraft.Cli.Program</StartupObject>
+    <LangVersion>5</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>Sc.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="..\Sc.Core\Sc.Core.csproj" />
+    <ProjectReference Include="..\Sc.Scripting\Sc.Scripting.csproj" />
+    <ProjectReference Include="..\Sc.Studio\Sc.Studio.csproj" />
+    <ProjectReference Include="..\Sc.Pack\Sc.Pack.csproj" />
+    <ProjectReference Include="..\Sc.Install\Sc.Install.csproj" />
+  </ItemGroup>
+</Project>

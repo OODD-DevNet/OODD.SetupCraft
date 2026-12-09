@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "appName": "SetupCraft Studio",
+    "appVersion": "0.1.1",
+    "publisher": "OODD",
+    "installDirHint": "SetupCraft Studio",
+    "appendDirNameOnBrowse": true,
+    "createShortcut": true,
+    "createUninstaller": true,
+    "enableComponentModify": true,
+    "showModifyInControlPanel": true,
+    "confirmOnUninstall": true,
+    "signCertPath": "",
+    "signPassword": "",
+    "signTimestampUrl": ""
+  },
+  "theme": { "preset": "Light" },
+  "variables": {
+    "InstallDir": "C:\\Program Files\\SetupCraft Studio"
+  },
+  "pages": [
+    {
+      "id": "welcome", "title": "欢迎", "designWidth": 640, "designHeight": 440, "hooks": [],
+      "elements": [
+        { "id": "card", "type": "ScCard", "variant": "", "text": "", "x": 24, "y": 24, "width": 592, "height": 392, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "headline", "type": "ScLabel", "variant": "title", "text": "欢迎安装 SetupCraft Studio", "x": 56, "y": 56, "width": 528, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "subtitle", "type": "ScLabel", "variant": "subtitle", "text": "v{AppVersion} · {Publisher} — 可视化安装包设计器", "x": 56, "y": 104, "width": 528, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "pathLabel", "type": "ScLabel", "variant": "", "text": "安装目录", "x": 56, "y": 152, "width": 96, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "pathBox", "type": "ScTextBox", "variant": "", "text": "C:\\Program Files\\SetupCraft Studio", "x": 160, "y": 148, "width": 344, "height": 36, "binding": "InstallPath", "writeVar": "InstallPath", "toolTip": "可直接输入完整安装目录，也可浏览选择父目录（是否追加默认目录名由工程设置决定）；目录不存在会自动创建。", "enabled": true, "visible": true },
+        { "id": "browseBtn", "type": "ScButton", "variant": "browse", "text": "浏览…", "x": 512, "y": 148, "width": 96, "height": 36, "binding": "", "writeVar": "InstallPath", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "f1", "type": "ScLabel", "variant": "", "text": "✓ 拖拽式设计安装向导，三分钟出包", "x": 64, "y": 204, "width": 500, "height": 26, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "f2", "type": "ScLabel", "variant": "", "text": "✓ 内置 CLI 命令行工具与完整依赖", "x": 64, "y": 236, "width": 500, "height": 26, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "f3", "type": "ScLabel", "variant": "", "text": "✓ 36 控件 + 60+ 属性 + 能力库 + Lua", "x": 64, "y": 268, "width": 500, "height": 26, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "f4", "type": "ScLabel", "variant": "", "text": "✓ 随包附带完整使用文档与 AI Skill", "x": 64, "y": 300, "width": 500, "height": 26, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "nextBtn", "type": "ScButton", "variant": "next", "text": "下一步", "x": 508, "y": 356, "width": 96, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true }
+      ]
+    },
+    {
+      "id": "license", "title": "许可协议", "designWidth": 640, "designHeight": 440, "hooks": [],
+      "elements": [
+        { "id": "card", "type": "ScCard", "variant": "", "text": "", "x": 24, "y": 24, "width": 592, "height": 392, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "headline", "type": "ScLabel", "variant": "title", "text": "许可协议", "x": 56, "y": 56, "width": 528, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "l1", "type": "ScLabel", "variant": "", "text": "SetupCraft Studio 依据 Apache License 2.0 发布，允许自由使用、复制、修改与分发。", "x": 56, "y": 118, "width": 528, "height": 26, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "l2", "type": "ScLabel", "variant": "", "text": "软件按“原样”提供，不附带任何明示或暗示的担保。", "x": 56, "y": 150, "width": 528, "height": 26, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "accept", "type": "ScCheckBox", "variant": "", "text": "我已阅读并同意上述许可协议", "x": 56, "y": 262, "width": 440, "height": 32, "binding": "LicenseAccepted", "writeVar": "LicenseAccepted", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "backBtn", "type": "ScButton", "variant": "back", "text": "上一步", "x": 400, "y": 344, "width": 96, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "nextBtn", "type": "ScButton", "variant": "next", "text": "下一步", "x": 508, "y": 344, "width": 96, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true }
+      ]
+    },
+    {
+      "id": "confirm", "title": "确认安装", "designWidth": 640, "designHeight": 440, "hooks": [],
+      "elements": [
+        { "id": "card", "type": "ScCard", "variant": "", "text": "", "x": 24, "y": 24, "width": 592, "height": 392, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "headline", "type": "ScLabel", "variant": "title", "text": "确认安装信息", "x": 56, "y": 64, "width": 528, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "s1", "type": "ScLabel", "variant": "", "text": "应用程序：SetupCraft Studio", "x": 56, "y": 132, "width": 528, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "s2", "type": "ScLabel", "variant": "", "text": "版本：{AppVersion}（Release）", "x": 56, "y": 168, "width": 528, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "s3", "type": "ScLabel", "variant": "", "text": "发布者：{Publisher}", "x": 56, "y": 204, "width": 528, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "s4", "type": "ScLabel", "variant": "", "text": "安装位置：{InstallDir}", "x": 56, "y": 240, "width": 528, "height": 30, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "note", "type": "ScLabel", "variant": "", "text": "点击下方“立即安装”开始安装。", "x": 56, "y": 292, "width": 528, "height": 28, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "backBtn", "type": "ScButton", "variant": "back", "text": "上一步", "x": 400, "y": 344, "width": 96, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "nextBtn", "type": "ScButton", "variant": "next", "text": "下一步", "x": 508, "y": 344, "width": 96, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true }
+      ]
+    }
+  ],
+  "features": [
+    { "id": "feat-core", "name": "核心程序", "description": "Studio 主程序及全部运行时依赖（Release，必选）", "required": true, "selectedByDefault": true, "actionIds": ["a-copy"] },
+    { "id": "feat-cli", "name": "命令工具 CLI", "description": "sc.exe 命令行 + bootstrap/runtime，装完即可出包（必选）", "required": true, "selectedByDefault": true, "actionIds": ["a-copy"] },
+    { "id": "feat-docs", "name": "使用文档", "description": "安装完整使用文档与 AI Skill 到 docs 目录", "required": false, "selectedByDefault": true, "actionIds": ["a-copy-docs"] },
+    { "id": "feat-registry", "name": "注册表安装信息", "description": "写入安装路径与发布者", "required": false, "selectedByDefault": true, "actionIds": ["a-reg-install", "a-reg-publisher"] },
+    { "id": "feat-desktop", "name": "桌面快捷方式", "description": "在桌面创建 Studio 启动图标", "required": false, "selectedByDefault": true, "actionIds": ["a-shortcut-desktop"] },
+    { "id": "feat-startmenu", "name": "开始菜单快捷方式", "description": "在开始菜单创建 Studio 启动项", "required": false, "selectedByDefault": true, "actionIds": ["a-shortcut-menu"] },
+    { "id": "feat-uninstall", "name": "卸载支持", "description": "注册“添加/删除程序”卸载入口（必选）", "required": true, "selectedByDefault": true, "actionIds": ["a-uninstall"] }
+  ],
+  "actions": [
+    { "id": "a-copy", "kind": "copyFiles", "feature": "feat-core", "when": "", "requiresElevation": false, "params": { "source": "payload", "target": "{InstallDir}", "exclude": "docs\\" } },
+    { "id": "a-copy-docs", "kind": "copyFiles", "feature": "feat-docs", "when": "", "requiresElevation": false, "params": { "source": "payload", "target": "{InstallDir}", "include": "docs\\" } },
+    { "id": "a-shortcut-desktop", "kind": "createShortcut", "feature": "feat-desktop", "when": "", "requiresElevation": false, "params": { "location": "Desktop", "target": "{InstallDir}\\net48\\SetupCraft.Studio.exe" } },
+    { "id": "a-shortcut-menu", "kind": "createShortcut", "feature": "feat-startmenu", "when": "", "requiresElevation": false, "params": { "location": "StartMenu", "target": "{InstallDir}\\net48\\SetupCraft.Studio.exe" } },
+    { "id": "a-reg-install", "kind": "writeRegistry", "feature": "feat-registry", "when": "", "requiresElevation": false, "params": { "key": "HKCU\\Software\\OODD\\SetupCraft", "name": "InstallDir", "value": "{InstallDir}" } },
+    { "id": "a-reg-publisher", "kind": "writeRegistry", "feature": "feat-registry", "when": "", "requiresElevation": false, "params": { "key": "HKCU\\Software\\OODD\\SetupCraft", "name": "Publisher", "value": "{Publisher}" } },
+    { "id": "a-uninstall", "kind": "registerUninstall", "feature": "feat-uninstall", "when": "", "requiresElevation": false, "params": { "id": "SetupCraft-Studio", "name": "SetupCraft Studio {AppVersion}", "uninstaller": "{InstallDir}\\uninstall.exe", "displayIcon": "{InstallDir}\\uninstall.exe", "publisher": "OODD", "displayVersion": "{AppVersion}", "installLocation": "{InstallDir}", "estimatedSize": "", "modifyable": "true", "confirmOnUninstall": "true" } }
+  ],
+  "hooks": [
+    { "id": "h-after-uninstall-dir", "point": "afterUninstall", "command": "cmd.exe /c rmdir /s /q \"{InstallDir}\"", "continueOnError": true, "actionFilter": "", "when": "" },
+    { "id": "h-clean-reg", "point": "afterUninstall", "command": "cmd.exe /c reg delete \"HKCU\\Software\\OODD\\SetupCraft\" /f", "continueOnError": true, "actionFilter": "", "when": "" },
+    { "id": "h-clean-uninst", "point": "afterUninstall", "command": "cmd.exe /c reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SetupCraft-Studio\" /f", "continueOnError": true, "actionFilter": "", "when": "" }
+  ],
+  "i18n": {
+    "en": {
+      "欢迎安装 SetupCraft Studio": "Welcome to SetupCraft Studio",
+      "v{AppVersion} · {Publisher} — 可视化安装包设计器": "v{AppVersion} · {Publisher} — Visual installer designer",
+      "✓ 拖拽式设计安装向导，三分钟出包": "✓ Drag-and-drop wizard, package in three minutes",
+      "✓ 内置 CLI 命令行工具与完整依赖": "✓ CLI tool and full dependencies included",
+      "✓ 36 控件 + 60+ 属性 + 能力库 + Lua": "✓ 36 controls, 60+ properties, capabilities and Lua",
+      "✓ 随包附带完整使用文档与 AI Skill": "✓ Full docs and AI skill included",
+      "许可协议": "License Agreement",
+      "我已阅读并同意上述许可协议": "I have read and agree to the license agreement",
+      "确认安装信息": "Confirm Installation",
+      "立即安装": "Install Now",
+      "安装目录": "Install folder",
+      "浏览…": "Browse…",
+      "安装位置：{InstallDir}": "Install folder: {InstallDir}"
+    }
+  },
+  "scripts": [],
+  "payloadSources": [
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Studio\\bin\\Release\\net48",
+    "g:\\OpenSoft\\OODD.SetupCraft\\build\\_studio_package\\cli",
+    "g:\\OpenSoft\\OODD.SetupCraft\\build\\_studio_package\\docs",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\uninstall.exe",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\Sc.Core.dll",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\Sc.Install.dll",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\Sc.Pack.dll",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\Sc.Scripting.dll",
+    "g:\\OpenSoft\\OODD.SetupCraft\\src\\Sc.Uninstaller\\bin\\Release\\net40\\MoonSharp.Interpreter.dll"
+  ]
+}

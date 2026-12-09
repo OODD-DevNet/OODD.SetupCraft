@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.Scripting —— Lua 脚本引擎桥接层（2026-11-19 用户决策引入）。
+    唯一引用 MoonSharp 的工程：纯 C# Lua 5.2，net40-client 目标，无 native DLL。
+    依赖方向：Sc.Core（契约）← Sc.Scripting ← Studio/Launcher；Sc.Core 保持零第三方依赖。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>SetupCraft.Scripting</RootNamespace>
+    <AssemblyName>Sc.Scripting</AssemblyName>
+    <LangVersion>5</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
+    <ProjectReference Include="..\Sc.Core\Sc.Core.csproj" />
+  </ItemGroup>
+</Project>

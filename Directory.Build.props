@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <Company>OODD</Company>
+    <Product>SetupCraft</Product>
+    <Authors>OODD</Authors>
+    <Version>0.1.1</Version>
+    <LangVersion>5</LangVersion>
+    <Deterministic>true</Deterministic>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    核心纪律（docs/02 §21.6 / NFR-15）：内核层零 UI 依赖。
+    这里用 MSBuild 属性给项目打标，CI 检查脚本据此核对引用图：
+      ScCoreNoUi=true 的项目不得出现 PresentationFramework / WindowsBase / System.Windows.Forms 引用。
+  -->
+</Project>

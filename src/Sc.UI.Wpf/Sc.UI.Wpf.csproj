@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.UI.Wpf —— 第一个 UI 承载体实现（WPF，docs/02 §24 / O45：只编 net40 一份）
+    职责：Sc.Builder（页面 JSON 模型 -> WPF 可视树，唯一实现，供 Studio 与 Launcher 共用）
+          + 12 控件自建样式 + 主题 ResourceDictionary + ScPageHost + WpfUiBackend。
+    未来换 WinForm/Avalonia：新增一个 Sc.UI.WinForms / Sc.UI.Avalonia 实现同样的
+    IScUiBackend 契约即可；本程序集与内核均不需改动。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>SetupCraft.UI.Wpf</RootNamespace>
+    <AssemblyName>Sc.UI.Wpf</AssemblyName>
+    <UseWPF>false</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="..\Sc.Core\Sc.Core.csproj" />
+    <ProjectReference Include="..\Sc.UI.Abstractions\Sc.UI.Abstractions.csproj" />
+    <!-- net40 的 WPF：显式引用（UseWPF SDK 不适用 net40，走传统引用方式） -->
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+</Project>

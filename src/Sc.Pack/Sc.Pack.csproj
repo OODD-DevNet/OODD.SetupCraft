@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.Pack —— 单文件区段容器构建/读取（net40，docs/07）。
+    Reader 与 proto/SContainer/csharp 格式一致（32B 头 + 80B 区段表 + SCPK magic + Deflate）。
+    Writer 按同格式生成纯 overlay 容器（V1 stub 未接入；未来 stub 追加到头部即为完整 setup.exe）。
+    零第三方依赖：DeflateStream 在 net40 可用（裸 DEFLATE，对应 zlib wbits=-15）。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>SetupCraft.Pack</RootNamespace>
+    <AssemblyName>Sc.Pack</AssemblyName>
+    <LangVersion>5</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+    <!-- 默认 setup.exe 图标：所有出包入口（Studio/CLI/MCP）共用，无需外部文件部署。 -->
+    <EmbeddedResource Include="AppIcon.ico" />
+  </ItemGroup>
+</Project>

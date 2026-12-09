@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    托管侧容器读取器（net40）
+
+    目标框架锁定 .NET Framework 4.0 —— 这是 SetupCraft 的兼容下限
+    （docs/04 §0.3 结论 9：net40 官方支持集 = XP SP3 / Server 2003 SP2 /
+    Vista SP1 / Win7 / Server 2008 R2 + 新系统）。
+
+    net40 侧的硬约束（docs/07 §7.4）：
+      - System.IO.Compression.DeflateStream 可用 → 本项目用它解压
+      - System.IO.Compression.ZipArchive 需要 4.5 → 不可用
+      - 不引入任何第三方依赖
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net40</TargetFramework>
+    <AssemblyName>sc-inspect</AssemblyName>
+    <RootNamespace>SetupCraft.Tools</RootNamespace>
+    <LangVersion>5</LangVersion>
+    <StartupObject>SetupCraft.Tools.Program</StartupObject>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- net40 参考程序集（仅编译期，不进产物） -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!--
+    sc-extract 是第二个入口（跨实现互操作验证用）。
+    net40 没有单 exe 多入口的机制，用启动参数分派：
+      sc-inspect.exe inspect <file>
+      sc-inspect.exe extract <file> <section> <out>
+    为此把 InspectProgram 设为入口时需保留其 Main；这里改为统一的分派器。
+  -->
+
+
+</Project>

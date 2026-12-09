@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sc.Core —— 平台无关内核（docs/02 §21.6）
+    硬约束：禁止引用 PresentationFramework / WindowsBase / System.Windows.Forms。
+    net40 为编译基线（最大兼容广度），不引入任何第三方运行时依赖。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net40</TargetFramework>
+    <RootNamespace>SetupCraft.Core</RootNamespace>
+    <AssemblyName>Sc.Core</AssemblyName>
+    <ScCoreNoUi>true</ScCoreNoUi>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net40" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "appName": "LuaButtonDemo",
+    "appVersion": "1.0.0",
+    "publisher": "OODD",
+    "installDirHint": "LuaButtonDemo",
+    "appendDirNameOnBrowse": true,
+    "createShortcut": false,
+    "createUninstaller": false,
+    "enableComponentModify": false,
+    "showModifyInControlPanel": false,
+    "confirmOnUninstall": false,
+    "enableUninstallWizard": false,
+    "signCertPath": "",
+    "signPassword": "",
+    "signTimestampUrl": ""
+  },
+  "theme": { "preset": "Light" },
+  "variables": { "DemoCount": "0" },
+  "pages": [
+    {
+      "id": "demo",
+      "title": "Lua 按钮执行测试",
+      "designWidth": 640,
+      "designHeight": 440,
+      "hooks": [],
+      "events": [],
+      "elements": [
+        { "id": "card", "type": "ScCard", "variant": "", "text": "", "x": 24, "y": 24, "width": 592, "height": 392, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "headline", "type": "ScLabel", "variant": "title", "text": "Lua 按钮执行验证", "x": 48, "y": 48, "width": 544, "height": 40, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "statusLabel", "type": "ScTextBlock", "variant": "", "text": "【未执行】请点击下面的按钮", "x": 48, "y": 100, "width": 544, "height": 36, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "detailLabel", "type": "ScTextBlock", "variant": "", "text": "触发按钮 Id：（未触发）", "x": 48, "y": 146, "width": 544, "height": 36, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "countLabel", "type": "ScTextBlock", "variant": "", "text": "点击次数：0", "x": 48, "y": 192, "width": 544, "height": 36, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        {
+          "id": "btnInline",
+          "type": "ScButton",
+          "variant": "",
+          "text": "① 内联 Lua",
+          "x": 48, "y": 244, "width": 240, "height": 44,
+          "binding": "", "writeVar": "", "toolTip": "直接写在事件的 Lua 内容里",
+          "enabled": true, "visible": true,
+          "events": [
+            {
+              "event": "interacted",
+              "actions": [
+                {
+                  "id": "a-inline",
+                  "kind": "lua",
+                  "content": "UiSetProp('statusLabel','Text','【已执行】内联 Lua 运行成功'); UiSetProp('detailLabel','Text','触发按钮 Id='..GetArg('componentId')); local n=(tonumber(GetVar('DemoCount') or '0') or 0)+1; SetVar('DemoCount',tostring(n)); UiSetProp('countLabel','Text','点击次数：'..n); Log('[LuaButtonDemo] 内联脚本执行完成，Id='..GetArg('componentId'))",
+                  "timeoutMs": 10000,
+                  "continueOnError": true,
+                  "rollbackOnFailure": false,
+                  "rollback": "",
+                  "when": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "btnRef",
+          "type": "ScButton",
+          "variant": "",
+          "text": "② 引用脚本（scriptRef）",
+          "x": 312, "y": 244, "width": 280, "height": 44,
+          "binding": "", "writeVar": "", "toolTip": "引用「Lua 脚本」页里的脚本，出包时展开",
+          "enabled": true, "visible": true,
+          "events": [
+            {
+              "event": "interacted",
+              "actions": [
+                {
+                  "id": "a-ref",
+                  "kind": "lua",
+                  "scriptRef": "按钮脚本",
+                  "content": "UiSetProp('statusLabel','Text','【已执行】引用脚本运行成功');\nUiSetProp('detailLabel','Text','脚本名=按钮脚本，按钮 Id='..GetArg('componentId'));\nLog('[LuaButtonDemo] 引用脚本执行完成，Id='..GetArg('componentId'))",
+                  "timeoutMs": 10000,
+                  "continueOnError": true,
+                  "rollbackOnFailure": false,
+                  "rollback": "",
+                  "when": ""
+                }
+              ]
+            }
+          ]
+        },
+        { "id": "hint", "type": "ScTextBlock", "variant": "", "text": "验证点：点按钮后第一行应立刻变成“【已执行】...”，第二行显示按钮 Id，第三行点击次数递增；安装器日志出现 [LuaButtonDemo] 开头的行。", "x": 48, "y": 302, "width": 544, "height": 60, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "backBtn", "type": "ScButton", "variant": "", "text": "上一步", "x": 380, "y": 364, "width": 96, "height": 36, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true },
+        { "id": "nextBtn", "type": "ScButton", "variant": "next", "text": "下一步", "x": 492, "y": 364, "width": 96, "height": 36, "binding": "", "writeVar": "", "toolTip": "", "enabled": true, "visible": true }
+      ]
+    }
+  ],
+  "uninstallPages": [],
+  "features": [
+    { "id": "feat-demo", "name": "示例文件", "description": "安装说明文件", "required": true, "selectedByDefault": true, "actionIds": ["a-copy"] }
+  ],
+  "actions": [
+    { "id": "a-copy", "kind": "copyFiles", "feature": "feat-demo", "when": "", "requiresElevation": false, "params": { "source": "payload", "target": "{InstallDir}" } }
+  ],
+  "hooks": [],
+  "i18n": {},
+  "scripts": [
+    {
+      "name": "按钮脚本",
+      "source": "UiSetProp('statusLabel','Text','【已执行】引用脚本运行成功');\nUiSetProp('detailLabel','Text','脚本名=按钮脚本，按钮 Id='..GetArg('componentId'));\nLog('[LuaButtonDemo] 引用脚本执行完成，Id='..GetArg('componentId'))",
+      "timeoutMs": 10000,
+      "maxMemoryMb": 0
+    }
+  ],
+  "payloadSources": [
+    "g:\\OpenSoft\\OODD.SetupCraft\\samples\\LuaButtonDemo\\payload\\README.txt"
+  ]
+}
